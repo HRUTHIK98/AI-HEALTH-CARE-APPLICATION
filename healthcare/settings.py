@@ -19,8 +19,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY
 # ============================================================
 
-# IMPORTANT:
 # Keep the real secret key in Render Environment Variables.
+
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
     "dev-only-secret-key-change-me-in-production"
@@ -53,8 +53,7 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-
-# Render can provide this separately if you prefer.
+# Optional separate Render setting
 if os.environ.get("DJANGO_ALLOWED_HOSTS"):
     ALLOWED_HOSTS = [
         host.strip()
@@ -83,10 +82,10 @@ CSRF_TRUSTED_ORIGINS = [
 # GEMINI API
 # ============================================================
 
-# DO NOT put the real API key directly in this file.
+# DO NOT put your real Gemini API key directly here.
 #
-# Local development:
-# Create .env / set environment variable
+# Local:
+# Set GEMINI_API_KEY as an environment variable.
 #
 # Render:
 # Add GEMINI_API_KEY under Environment Variables.
@@ -97,9 +96,7 @@ GEMINI_API_KEY = os.environ.get(
 ).strip()
 
 
-# Optional Gemini model.
-# Your ai_service.py can use this if no model is explicitly given.
-
+# Gemini model
 GEMINI_MODEL = os.environ.get(
     "GEMINI_MODEL",
     "gemini-3.1-flash-lite"
@@ -140,6 +137,9 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
 
+    # WhiteNoise MUST come immediately after SecurityMiddleware
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
 
     "django.middleware.common.CommonMiddleware",
@@ -166,10 +166,8 @@ ROOT_URLCONF = "healthcare.urls"
 # ============================================================
 
 TEMPLATES = [
-
     {
-        "BACKEND":
-            "django.template.backends.django.DjangoTemplates",
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
 
         "DIRS": [
             BASE_DIR / "templates"
@@ -178,7 +176,6 @@ TEMPLATES = [
         "APP_DIRS": True,
 
         "OPTIONS": {
-
             "context_processors": [
 
                 "django.template.context_processors.request",
@@ -205,14 +202,10 @@ WSGI_APPLICATION = "healthcare.wsgi.application"
 # ============================================================
 
 DATABASES = {
-
     "default": {
+        "ENGINE": "django.db.backends.sqlite3",
 
-        "ENGINE":
-            "django.db.backends.sqlite3",
-
-        "NAME":
-            BASE_DIR / "db.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
 }
 
@@ -222,7 +215,6 @@ DATABASES = {
 # ============================================================
 
 AUTH_PASSWORD_VALIDATORS = [
-
     {
         "NAME":
             "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -272,11 +264,26 @@ STATICFILES_DIRS = [
 
 
 # ============================================================
+# WHITENOISE STORAGE
+# ============================================================
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+
+# ============================================================
 # MEDIA FILES
 # ============================================================
 
-# Uploaded medical reports and prescriptions are stored here
-# during local development.
+# Uploaded medical reports and prescriptions
+# are stored here during local development.
 
 MEDIA_URL = "/media/"
 
