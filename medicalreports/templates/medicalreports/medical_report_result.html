@@ -1,0 +1,837 @@
+{% extends "base.html" %}
+
+{% block title %}
+Medical Report Analysis | AI Healthcare
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* =========================================================
+   MEDICAL REPORT RESULT PAGE
+========================================================= */
+
+.medical-result-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 0 60px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.medical-result-header {
+    margin-bottom: 28px;
+}
+
+.medical-result-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+}
+
+.medical-result-header h1 {
+    margin: 0 0 10px;
+
+    color: var(--text);
+
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.15;
+}
+
+.medical-result-header p {
+    margin: 0;
+
+    max-width: 750px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.medical-result-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 25px;
+}
+
+.medical-result-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.medical-result-button:hover {
+    transform: translateY(-1px);
+}
+
+.medical-result-button-primary {
+    background: var(--primary);
+
+    color: white;
+}
+
+.medical-result-button-primary:hover {
+    background: var(--primary-dark);
+
+    box-shadow:
+        0 6px 15px rgba(11, 114, 133, 0.20);
+}
+
+.medical-result-button-secondary {
+    background: #edf2f7;
+
+    color: var(--text);
+}
+
+.medical-result-button-secondary:hover {
+    background: #e2e8f0;
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.medical-result-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================================
+   UPLOADED FILE
+========================================================= */
+
+.uploaded-file {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    background: var(--primary-light);
+
+    border: 1px solid rgba(11, 114, 133, 0.15);
+
+    border-radius: 14px;
+
+    margin-bottom: 25px;
+}
+
+.uploaded-file-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: white;
+
+    border-radius: 12px;
+
+    font-size: 25px;
+}
+
+.uploaded-file-details {
+    min-width: 0;
+}
+
+.uploaded-file-label {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+}
+
+.uploaded-file-name {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.medical-success {
+    background: #edfdf4;
+
+    border: 1px solid #bfeacf;
+
+    color: #167a3d;
+
+    padding: 15px 18px;
+
+    border-radius: 13px;
+
+    margin-bottom: 24px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.medical-error {
+    background: #fff3f3;
+
+    border: 1px solid #f3c4c4;
+
+    color: #b42318;
+
+    padding: 16px 18px;
+
+    border-radius: 13px;
+
+    margin-bottom: 24px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   INVALID REPORT
+========================================================= */
+
+.invalid-report {
+    text-align: center;
+
+    padding: 35px 20px;
+}
+
+.invalid-report-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+
+    background: #fff1f1;
+
+    border-radius: 50%;
+
+    font-size: 35px;
+}
+
+.invalid-report h2 {
+    margin-bottom: 12px;
+
+    color: var(--danger);
+
+    font-size: 26px;
+}
+
+.invalid-report p {
+    max-width: 650px;
+
+    margin: 0 auto 10px;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   AI ANALYSIS
+========================================================= */
+
+.ai-analysis {
+    margin-top: 25px;
+}
+
+.ai-analysis-header {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.ai-analysis-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+
+    color: var(--primary);
+
+    border-radius: 12px;
+
+    font-size: 21px;
+}
+
+.ai-analysis-header h2 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 22px;
+}
+
+.ai-analysis-content {
+    background: #f8fafc;
+
+    border-left: 5px solid var(--primary);
+
+    border-radius: 14px;
+
+    padding: 24px;
+
+    color: var(--text);
+
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+}
+
+.ai-analysis-content p {
+    margin-bottom: 12px;
+}
+
+.ai-analysis-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   MEDICINE INFORMATION
+========================================================= */
+
+.medicine-information {
+    margin-top: 25px;
+
+    padding: 22px;
+
+    background: #fffaf0;
+
+    border-left: 5px solid #f59e0b;
+
+    border-radius: 14px;
+
+    line-height: 1.8;
+}
+
+.medicine-information h2 {
+    margin-top: 0;
+
+    color: #8a4b08;
+
+    font-size: 20px;
+}
+
+.medicine-information p {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   MEDICAL DISCLAIMER
+========================================================= */
+
+.medical-disclaimer {
+    display: flex;
+
+    gap: 14px;
+
+    margin-top: 28px;
+
+    padding: 20px;
+
+    background: #fff9ea;
+
+    border: 1px solid #f3d38a;
+
+    border-radius: 14px;
+
+    color: #7a4a00;
+
+    line-height: 1.7;
+}
+
+.medical-disclaimer-icon {
+    flex-shrink: 0;
+
+    font-size: 22px;
+}
+
+.medical-disclaimer strong {
+    display: block;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .medical-result-page {
+        padding-top: 10px;
+    }
+
+    .medical-result-card {
+        padding: 20px;
+
+        border-radius: 17px;
+    }
+
+    .medical-result-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .medical-result-button {
+        width: 100%;
+    }
+
+    .uploaded-file {
+        align-items: flex-start;
+    }
+
+    .ai-analysis-content {
+        padding: 18px;
+    }
+
+    .medical-disclaimer {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+
+<div class="medical-result-page">
+
+
+    <!-- =====================================================
+         PAGE HEADER
+    ====================================================== -->
+
+    <header class="medical-result-header">
+
+        <div class="medical-result-eyebrow">
+
+            <span>✦</span>
+
+            Medical Insights
+
+        </div>
+
+
+        <h1>
+            Medical Report Analysis
+        </h1>
+
+
+        <p>
+            Review your uploaded medical report and
+            understand the important information in
+            simple language.
+        </p>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         ACTION BUTTONS
+    ====================================================== -->
+
+    <div class="medical-result-actions">
+
+
+        <a
+            href="{% url 'medical_report' %}"
+            class="medical-result-button medical-result-button-primary"
+        >
+
+            📄 Upload Another Report
+
+        </a>
+
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="medical-result-button medical-result-button-secondary"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN RESULT CARD
+    ====================================================== -->
+
+    <div class="medical-result-card">
+
+
+        <!-- =================================================
+             UPLOADED FILE INFORMATION
+        ================================================== -->
+
+        <div class="uploaded-file">
+
+
+            <div class="uploaded-file-icon">
+
+                📑
+
+            </div>
+
+
+            <div class="uploaded-file-details">
+
+
+                <span class="uploaded-file-label">
+
+                    Uploaded Report
+
+                </span>
+
+
+                <div class="uploaded-file-name">
+
+                    {{ report.report_file.name }}
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             INVALID MEDICAL REPORT
+        ================================================== -->
+
+        {% if invalid_report %}
+
+
+            <div class="invalid-report">
+
+
+                <div class="invalid-report-icon">
+
+                    ❌
+
+                </div>
+
+
+                <h2>
+
+                    Invalid Medical Report
+
+                </h2>
+
+
+                <p>
+
+                    The uploaded file does not appear
+                    to contain medical report information.
+
+                </p>
+
+
+                <p>
+
+                    Please upload a genuine medical or
+                    healthcare-related document.
+
+                </p>
+
+
+                <p>
+
+                    Supported formats:
+
+                    <strong>
+                        PDF, JPG, PNG
+                    </strong>
+
+                </p>
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- =================================================
+                 UPLOAD SUCCESS
+            ================================================== -->
+
+            <div class="medical-success">
+
+                ✓ Medical report uploaded successfully.
+
+            </div>
+
+
+
+            <!-- =================================================
+                 AI ERROR / WARNING
+            ================================================== -->
+
+            {% if error %}
+
+                <div class="medical-error">
+
+                    ⚠️
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 AI ANALYSIS
+            ================================================== -->
+
+            {% if analysis_done %}
+
+
+                <section class="ai-analysis">
+
+
+                    <div class="ai-analysis-header">
+
+
+                        <div class="ai-analysis-icon">
+
+                            ✦
+
+                        </div>
+
+
+                        <h2>
+
+                            AI Medical Report Analysis
+
+                        </h2>
+
+
+                    </div>
+
+
+
+                    <div class="ai-analysis-content">
+
+                        {{ report.summary|linebreaks }}
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =================================================
+                     MEDICINE INFORMATION
+                ================================================== -->
+
+                {% if report.medicine_information %}
+
+
+                    <section class="medicine-information">
+
+
+                        <h2>
+
+                            💊 Medicines Mentioned
+
+                        </h2>
+
+
+                        {{ report.medicine_information|linebreaks }}
+
+
+                        <p>
+
+                            <strong>
+                                Important:
+                            </strong>
+
+                            This information only reflects
+                            medicines mentioned in the uploaded
+                            report.
+
+                            This application does not prescribe
+                            medicines or recommend starting,
+                            stopping, or changing medication.
+
+                        </p>
+
+
+                    </section>
+
+
+                {% endif %}
+
+
+
+            {% else %}
+
+
+                <!-- =================================================
+                     AI ANALYSIS NOT AVAILABLE
+                ================================================== -->
+
+                <div class="medical-error">
+
+                    ⚠️
+
+                    The report was uploaded successfully,
+                    but AI analysis could not be completed.
+
+                    Please check your AI service configuration
+                    and try again.
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 MEDICAL DISCLAIMER
+            ================================================== -->
+
+            <div class="medical-disclaimer">
+
+
+                <div class="medical-disclaimer-icon">
+
+                    ⚠️
+
+                </div>
+
+
+                <div>
+
+
+                    <strong>
+
+                        Important Medical Notice
+
+                    </strong>
+
+
+                    AI-generated information is provided
+                    for general educational purposes only.
+                    It does not replace diagnosis, treatment,
+                    or advice from a qualified healthcare
+                    professional.
+
+                    Do not start, stop, or change medication
+                    based solely on information provided by
+                    this application.
+
+
+                </div>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

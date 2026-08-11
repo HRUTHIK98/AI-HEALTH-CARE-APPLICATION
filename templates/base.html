@@ -1,0 +1,221 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            AI Healthcare
+        {% endblock %}
+    </title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="navbar-container">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="logo"
+        >
+
+            <span class="logo-icon">
+                🏥
+            </span>
+
+            <span>
+                AI Healthcare
+            </span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="nav-links">
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'medical_report' %}">
+                Medical Reports
+            </a>
+
+            <a href="{% url 'prescription_chat' %}">
+                Prescriptions
+            </a>
+
+            <a href="{% url 'assistant_chat' %}">
+                AI Assistant
+            </a>
+
+            <a href="{% url 'bmi' %}">
+                BMI
+            </a>
+
+            <a href="{% url 'reminder_list' %}">
+                Reminders
+            </a>
+
+        </nav>
+
+
+        <!-- USER -->
+
+        {% if user.is_authenticated %}
+
+        <div class="nav-user">
+
+            <span class="user-name">
+                👤 {{ user.username }}
+            </span>
+
+            <a
+                href="{% url 'logout' %}"
+                class="logout-button"
+            >
+                Logout
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="nav-user">
+
+            <a
+                href="{% url 'login' %}"
+                class="login-button"
+            >
+                Login
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+
+        <div class="footer-brand">
+
+            <h3>
+                🏥 AI Healthcare
+            </h3>
+
+            <p>
+                Smart tools to help you understand
+                and manage your healthcare information.
+            </p>
+
+        </div>
+
+
+        <div class="footer-warning">
+
+            <strong>
+                ⚠️ Important
+            </strong>
+
+            <p>
+                AI-generated information is for
+                general informational purposes only.
+                It does not replace professional
+                medical advice.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 AI Healthcare ·
+        Built for better healthcare awareness.
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>

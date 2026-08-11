@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prescription History</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #222;
+        }
+
+        .header {
+            background: #0b7285;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 950px;
+            margin: 30px auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .upload {
+            background: #0b7285;
+        }
+
+        .dashboard {
+            background: #495057;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #0b7285;
+        }
+
+        .file {
+            background: #e7f5f7;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            word-break: break-word;
+        }
+
+        .date {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: #1971c2;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: #fff3cd;
+            color: #664d03;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>
+        💊 AI Healthcare
+    </h1>
+
+    <p>
+        Prescription History
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <div class="buttons">
+
+        <a
+            href="{% url 'prescription_chat' %}"
+            class="button upload"
+        >
+            📄 Upload Prescription
+        </a>
+
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="button dashboard"
+        >
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            📋 Your Prescription History
+        </h2>
+
+        {% if prescriptions %}
+
+            {% for prescription in prescriptions %}
+
+                <div class="card">
+
+                    <h3>
+                        💊 Prescription {{ forloop.counter }}
+                    </h3>
+
+
+                    <div class="file">
+
+                        <strong>
+                            File:
+                        </strong>
+
+                        {{ prescription.prescription_file.name }}
+
+                    </div>
+
+
+                    <div class="date">
+
+                        Uploaded:
+
+                        {{ prescription.uploaded_at|date:"d M Y, h:i A" }}
+
+                    </div>
+
+
+                    {% if prescription.analysis %}
+
+                        <p>
+                            ✅ AI analysis available
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            ⏳ AI analysis not available
+                        </p>
+
+                    {% endif %}
+
+
+                    <a
+                        href="{% url 'prescription_result' prescription.id %}"
+                        class="view-button"
+                    >
+                        🤖 View AI Analysis
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+
+                No prescriptions uploaded yet.
+
+                <br><br>
+
+                Upload your first prescription to
+                start using the AI assistant.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

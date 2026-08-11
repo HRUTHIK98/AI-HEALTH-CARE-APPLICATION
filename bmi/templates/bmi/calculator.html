@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - AI Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b7285;
+            --primary-dark: #09566b;
+            --primary-light: #dff7f8;
+            --bg: #edf7fa;
+            --white: #ffffff;
+            --text: #17212f;
+            --muted: #526071;
+            --border: rgba(15, 23, 42, 0.08);
+            --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #edf7fa 0%, #f5f9fc 35%, #eef5ff 100%);
+            color: var(--text);
+        }
+
+        .page-shell {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 26px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            padding: 28px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1 {
+            font-size: clamp(2.2rem, 4vw, 3.3rem);
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        form {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 700;
+            color: #344054;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #d0d5dd;
+            background: #f9fbfc;
+            font: inherit;
+            color: var(--text);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: rgba(11, 114, 133, 0.65);
+            box-shadow: 0 0 0 4px rgba(11, 114, 133, 0.08);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(11, 114, 133, 0.22);
+        }
+
+        .result-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            height: 100%;
+        }
+
+        .metric {
+            background: linear-gradient(135deg, rgba(11, 114, 133, 0.09), rgba(21, 184, 134, 0.08));
+            border: 1px solid rgba(11, 114, 133, 0.12);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .metric-value {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0 0;
+        }
+
+        .table-wrap {
+            margin-top: 28px;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.9);
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+            text-align: left;
+        }
+
+        th {
+            background: #f2f7fa;
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #475467;
+        }
+
+        @media (max-width: 800px) {
+            .grid { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand">🏥 AI Healthcare</div>
+            <a href="{% url 'dashboard' %}" class="nav-link">Back to Dashboard</a>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <div class="eyebrow">Health Tracker</div>
+                <h1>🩺 BMI Calculator</h1>
+                <p class="muted">Track your body mass index and understand where you currently stand.</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="field">
+                        <label for="height">Height (cm)</label>
+                        <input id="height" type="number" name="height" step="0.1" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="weight">Weight (kg)</label>
+                        <input id="weight" type="number" name="weight" step="0.1" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Calculate BMI</button>
+                </form>
+            </section>
+
+            <aside class="card result-box">
+                {% if result %}
+                    <div class="metric">
+                        <div class="eyebrow">Current Result</div>
+                        <div class="metric-value">{{ result }}</div>
+                    </div>
+                    <div class="metric">
+                        <div class="eyebrow">Category</div>
+                        <div class="metric-value" style="font-size: 1.7rem;">{{ category }}</div>
+                    </div>
+                {% else %}
+                    <div class="metric">
+                        <div class="eyebrow">Ready</div>
+                        <div class="metric-value" style="font-size: 1.5rem;">Your result appears here</div>
+                    </div>
+                {% endif %}
+            </aside>
+        </div>
+
+        {% if history %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>BMI</th>
+                            <th>Category</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in history %}
+                        <tr>
+                            <td>{{ record.created_at|date:"d-m-Y" }}</td>
+                            <td>{{ record.created_at|time:"h:i A" }}</td>
+                            <td>{{ record.height }} cm</td>
+                            <td>{{ record.weight }} kg</td>
+                            <td>{{ record.bmi }}</td>
+                            <td>{{ record.category }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,536 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | AI Healthcare
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     DASHBOARD HERO
+========================================================= -->
+
+<section class="dashboard-hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <i class="fa-solid fa-shield-heart"></i>
+            AI Healthcare Platform
+        </div>
+
+        <h1>
+            Welcome back,
+            <span>{{ user.username }}</span>
+        </h1>
+
+        <p>
+            Manage your health information, understand
+            medical reports, track your wellbeing, and
+            access intelligent healthcare tools.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{% url 'medical_report' %}" class="hero-button">
+                <i class="fa-solid fa-file-medical"></i>
+                Analyze Report
+            </a>
+
+            <a href="{% url 'prescription_chat' %}" class="hero-button hero-button-light">
+                <i class="fa-solid fa-prescription-bottle-medical"></i>
+                Analyze Prescription
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="hero-circle">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+        </div>
+
+        <div class="hero-pulse-line"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HEALTHCARE TOOLS
+========================================================= -->
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                HEALTH MANAGEMENT
+            </span>
+
+            <h2>
+                Your Healthcare Tools
+            </h2>
+
+            <p>
+                Everything you need to understand and
+                manage your healthcare information.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         FEATURE GRID
+    ====================================================== -->
+
+    <div class="feature-grid">
+
+
+        <!-- =================================================
+             BMI
+        ================================================== -->
+
+        <a
+            href="{% url 'bmi' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon bmi-icon">
+
+                    <i class="fa-solid fa-weight-scale"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    BMI Calculator
+                </h3>
+
+                <p>
+                    Calculate your Body Mass Index and
+                    understand your weight category.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    Calculate BMI
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             AI HEALTH ASSISTANT
+        ================================================== -->
+
+        <a
+            href="{% url 'assistant_chat' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon ai-icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    AI Health Assistant
+                </h3>
+
+                <p>
+                    Get easy-to-understand answers to
+                    general health-related questions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    Talk to AI
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             HOSPITAL LOCATOR
+        ================================================== -->
+
+        <a
+            href="{% url 'hospital_locator' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon hospital-icon">
+
+                    <i class="fa-solid fa-hospital"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    Hospital Locator
+                </h3>
+
+                <p>
+                    Find nearby hospitals and healthcare
+                    facilities when you need them.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    Find Healthcare
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             MEDICAL REPORTS
+        ================================================== -->
+
+        <a
+            href="{% url 'medical_report' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon report-icon">
+
+                    <i class="fa-solid fa-file-medical"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    Medical Reports
+                </h3>
+
+                <p>
+                    Upload medical reports and use AI to
+                    understand important findings.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    Analyze Report
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             PRESCRIPTION ASSISTANT
+        ================================================== -->
+
+        <a
+            href="{% url 'prescription_chat' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon prescription-icon">
+
+                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    Prescription Assistant
+                </h3>
+
+                <p>
+                    Understand medicines, instructions,
+                    and information found in your prescription.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    Review Prescription
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             MEDICATION REMINDERS
+        ================================================== -->
+
+        <a
+            href="{% url 'reminder_list' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon reminder-icon">
+
+                    <i class="fa-regular fa-clock"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    Medication Reminders
+                </h3>
+
+                <p>
+                    Organize medication reminders and keep
+                    track of your daily schedule.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    View Reminders
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+        <!-- =================================================
+             NUTRITION PLANNER
+        ================================================== -->
+
+        <a
+            href="{% url 'meal_planner' %}"
+            class="feature-card"
+        >
+
+            <div class="feature-top">
+
+                <div class="feature-icon meal-icon">
+
+                    <i class="fa-solid fa-apple-whole"></i>
+
+                </div>
+
+                <span class="card-arrow">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    Meal Planner
+                </h3>
+
+                <p>
+                    Explore personalized nutrition and
+                    healthy lifestyle guidance.
+                </p>
+
+            </div>
+
+
+            <div class="feature-footer">
+
+                <span>
+                    Plan Meals
+                </span>
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HEALTH INFORMATION
+========================================================= -->
+
+<section class="dashboard-info">
+
+    <div class="info-icon">
+
+        <i class="fa-solid fa-user-shield"></i>
+
+    </div>
+
+
+    <div class="info-content">
+
+        <span class="info-label">
+            YOUR HEALTH INFORMATION
+        </span>
+
+        <h3>
+            Built around your healthcare journey
+        </h3>
+
+        <p>
+            AI Healthcare brings your health tools into
+            one simple platform, helping you understand
+            important information without making your
+            healthcare experience complicated.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MEDICAL DISCLAIMER
+========================================================= -->
+
+<section class="dashboard-disclaimer">
+
+    <div class="disclaimer-icon">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+    </div>
+
+
+    <div>
+
+        <h3>
+            Important Medical Information
+        </h3>
+
+        <p>
+            Information generated by AI Healthcare is
+            intended for general educational purposes
+            only. It does not replace advice from a
+            qualified doctor, pharmacist, dietitian,
+            or other healthcare professional.
+        </p>
+
+        <p>
+            Do not start, stop, or change medication
+            based solely on information provided by
+            this application. Always consult an
+            appropriate healthcare professional for
+            medical decisions.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

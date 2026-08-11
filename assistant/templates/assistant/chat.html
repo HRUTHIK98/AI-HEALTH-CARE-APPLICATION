@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Assistant - AI Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b7285;
+            --primary-dark: #09566b;
+            --bg: #edf7fa;
+            --card: rgba(255,255,255,0.88);
+            --text: #17212f;
+            --muted: #526071;
+            --border: rgba(15, 23, 42, 0.08);
+            --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #edf7fa 0%, #f5f9fc 35%, #eef5ff 100%);
+            color: var(--text);
+        }
+
+        .shell {
+            max-width: 980px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            background: rgba(255,255,255,0.72);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 28px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            border: 1px solid #d0d5dd;
+            border-radius: 16px;
+            background: #f9fbfc;
+            padding: 16px 18px;
+            font: inherit;
+            resize: vertical;
+            color: var(--text);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: rgba(11, 114, 133, 0.65);
+            box-shadow: 0 0 0 4px rgba(11, 114, 133, 0.08);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(11, 114, 133, 0.22);
+        }
+
+        .response-box {
+            margin-top: 26px;
+            background: linear-gradient(135deg, rgba(11,114,133,0.05), rgba(21,184,134,0.08));
+            border: 1px solid rgba(11,114,133,0.12);
+            border-radius: 20px;
+            padding: 22px;
+        }
+
+        .response-box p {
+            margin: 0;
+            color: var(--text);
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .error-box {
+            margin-top: 26px;
+            background: #fff4f4;
+            border: 1px solid #f3c4c4;
+            border-radius: 20px;
+            padding: 22px;
+            color: #9b1c1c;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 640px) {
+            .topbar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="topbar">
+            <div class="brand">🏥 AI Healthcare</div>
+            <a href="{% url 'dashboard' %}" class="nav-btn">Back to Dashboard</a>
+        </div>
+
+        <div class="card">
+            <div class="eyebrow">Smart Support</div>
+            <h1>🤖 AI Health Assistant</h1>
+            <p class="muted">Ask your health-related questions and get general guidance in a simple, accessible format.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <label for="message" style="font-weight:700; color:#344054;">Ask your question</label>
+                <textarea id="message" name="message" placeholder="Example: What are healthy foods for breakfast?" required></textarea>
+                <button type="submit" class="submit-btn">Ask AI</button>
+            </form>
+
+            {% if response %}
+                <div class="response-box">
+                    <h3 style="margin-bottom:10px;">AI Assistant Response</h3>
+                    <p>{{ response|linebreaksbr }}</p>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="error-box">
+                    <strong>⚠️ Error</strong>
+                    <div style="margin-top:10px;">{{ error }}</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

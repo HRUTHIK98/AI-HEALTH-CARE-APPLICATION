@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Meal Planner - AI Healthcare</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #222;
+        }
+
+        .header {
+            background: #0b7285;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 8px 0;
+        }
+
+        .header p {
+            margin: 0;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #0b7285;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #0b7285;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0b7285;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #095c6b;
+        }
+
+        .error {
+            padding: 15px;
+            border-radius: 8px;
+            background: #ffe3e3;
+            color: #c92a2a;
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(180px, 1fr)
+            );
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            background: #e7f5f7;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .summary-box strong {
+            display: block;
+            font-size: 24px;
+            color: #0b7285;
+            margin-top: 7px;
+        }
+
+        .meal-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .meal-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #0b7285;
+        }
+
+        .meal-card h3 {
+            margin-top: 0;
+            color: #0b7285;
+        }
+
+        /* AI MEAL PLAN */
+
+        .ai-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .ai-title h2 {
+            margin: 0;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #e7f5f7;
+            color: #0b7285;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .ai-meal-plan {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.7;
+            font-size: 16px;
+            border-left: 5px solid #0b7285;
+            overflow-wrap: break-word;
+        }
+
+        .ai-meal-plan p {
+            margin-top: 0;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            color: #664d03;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #495057;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .back-button:hover {
+            background: #343a40;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         HEADER
+    =========================================== -->
+
+    <div class="header">
+
+        <h1>
+            🥗 AI Healthcare
+        </h1>
+
+        <p>
+            Personalized Meal Planner
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================
+         MAIN CONTAINER
+    =========================================== -->
+
+    <div class="container">
+
+
+        <!-- ======================================
+             INPUT FORM
+        ======================================= -->
+
+        <div class="card">
+
+            <h2>
+                🍎 Create Your Meal Plan
+            </h2>
+
+            <p>
+                Enter your information to calculate
+                your BMI and estimated daily calorie
+                needs.
+            </p>
+
+
+            {% if error %}
+
+                <div class="error">
+
+                    ⚠️ {{ error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <div class="form-grid">
+
+
+                    <!-- AGE -->
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="1"
+                            max="120"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- GENDER -->
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select
+                            id="gender"
+                            name="gender"
+                            required
+                        >
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="male">
+                                Male
+                            </option>
+
+                            <option value="female">
+                                Female
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- HEIGHT -->
+
+                    <div class="form-group">
+
+                        <label for="height">
+                            Height (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="height"
+                            name="height"
+                            min="50"
+                            max="250"
+                            step="0.1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- WEIGHT -->
+
+                    <div class="form-group">
+
+                        <label for="weight">
+                            Weight (kg)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="weight"
+                            name="weight"
+                            min="10"
+                            max="300"
+                            step="0.1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ACTIVITY -->
+
+                    <div class="form-group">
+
+                        <label for="activity">
+                            Activity Level
+                        </label>
+
+                        <select
+                            id="activity"
+                            name="activity"
+                            required
+                        >
+
+                            <option value="">
+                                Select activity
+                            </option>
+
+                            <option value="sedentary">
+                                Sedentary
+                            </option>
+
+                            <option value="light">
+                                Lightly Active
+                            </option>
+
+                            <option value="moderate">
+                                Moderately Active
+                            </option>
+
+                            <option value="active">
+                                Very Active
+                            </option>
+
+                            <option value="very_active">
+                                Extremely Active
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- GOAL -->
+
+                    <div class="form-group">
+
+                        <label for="goal">
+                            Goal
+                        </label>
+
+                        <select
+                            id="goal"
+                            name="goal"
+                            required
+                        >
+
+                            <option value="">
+                                Select goal
+                            </option>
+
+                            <option value="lose">
+                                Lose Weight
+                            </option>
+
+                            <option value="maintain">
+                                Maintain Weight
+                            </option>
+
+                            <option value="gain">
+                                Gain Weight
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+
+                    🍽️ Generate Meal Plan
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- ======================================
+             RESULT
+        ======================================= -->
+
+        {% if result %}
+
+            <div class="card">
+
+                <h2>
+                    📊 Your Health Summary
+                </h2>
+
+
+                <div class="summary">
+
+
+                    <!-- BMI -->
+
+                    <div class="summary-box">
+
+                        BMI
+
+                        <strong>
+                            {{ result.bmi }}
+                        </strong>
+
+                        {{ result.bmi_category }}
+
+                    </div>
+
+
+                    <!-- CALORIES -->
+
+                    <div class="summary-box">
+
+                        Daily Calories
+
+                        <strong>
+                            {{ result.calories }}
+                        </strong>
+
+                        kcal/day
+
+                    </div>
+
+
+                    <!-- WEIGHT -->
+
+                    <div class="summary-box">
+
+                        Weight
+
+                        <strong>
+                            {{ result.weight }}
+                        </strong>
+
+                        kg
+
+                    </div>
+
+
+                    <!-- HEIGHT -->
+
+                    <div class="summary-box">
+
+                        Height
+
+                        <strong>
+                            {{ result.height }}
+                        </strong>
+
+                        cm
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 AI MEAL PLAN
+            =================================== -->
+
+            {% if ai_meal_plan %}
+
+                <div class="card">
+
+                    <div class="ai-title">
+
+                        <h2>
+                            🤖 AI Personalized Meal Plan
+                        </h2>
+
+                        <span class="ai-badge">
+                            Gemini AI
+                        </span>
+
+                    </div>
+
+
+                    <div class="ai-meal-plan">
+
+                        {{ ai_meal_plan|linebreaks }}
+
+                    </div>
+
+
+                    <div class="disclaimer">
+
+                        ⚠️ <strong>Important:</strong>
+
+                        This meal plan provides general
+                        health and nutrition information.
+
+                        It is not a substitute for medical
+                        advice or treatment.
+
+                        If you have a medical condition,
+                        food allergy, are pregnant, have
+                        an eating disorder, or have special
+                        dietary requirements, please consult
+                        a qualified healthcare professional.
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ==================================
+                 BASIC MEAL SUGGESTIONS
+            =================================== -->
+
+            {% if result.breakfast %}
+
+                <div class="card">
+
+                    <h2>
+                        🍽️ Basic Meal Suggestions
+                    </h2>
+
+
+                    <div class="meal-grid">
+
+
+                        <!-- BREAKFAST -->
+
+                        <div class="meal-card">
+
+                            <h3>
+                                🌅 Breakfast
+                            </h3>
+
+                            <p>
+                                {{ result.breakfast }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- LUNCH -->
+
+                        <div class="meal-card">
+
+                            <h3>
+                                ☀️ Lunch
+                            </h3>
+
+                            <p>
+                                {{ result.lunch }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- SNACK -->
+
+                        <div class="meal-card">
+
+                            <h3>
+                                🍎 Snack
+                            </h3>
+
+                            <p>
+                                {{ result.snack }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- DINNER -->
+
+                        <div class="meal-card">
+
+                            <h3>
+                                🌙 Dinner
+                            </h3>
+
+                            <p>
+                                {{ result.dinner }}
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <!-- ======================================
+             BACK TO DASHBOARD
+        ======================================= -->
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="back-button"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</body>
+
+</html>

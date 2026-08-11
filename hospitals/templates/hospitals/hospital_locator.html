@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Locator - AI Healthcare</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8fb;
+            color: #222;
+        }
+
+        .header {
+            background: #0b7285;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 25px auto;
+        }
+
+        .search-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-box h2 {
+            margin-top: 0;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .search-form button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #0b7285;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .search-form button:hover {
+            background: #095c6b;
+        }
+
+        .search-form button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .location-button {
+            background: #2f9e44 !important;
+        }
+
+        .location-button:hover {
+            background: #237a35 !important;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #ffe3e3;
+            color: #c92a2a;
+        }
+
+        .map {
+            height: 450px;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .results-title {
+            margin-top: 30px;
+        }
+
+        .hospital-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hospital-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .hospital-card h3 {
+            margin-top: 0;
+            color: #0b7285;
+        }
+
+        .hospital-card p {
+            line-height: 1.5;
+        }
+
+        .distance {
+            font-weight: bold;
+            color: #087f5b;
+        }
+
+        .card-button {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 14px;
+            background: #0b7285;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .card-button:hover {
+            background: #095c6b;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 18px;
+            background: #495057;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #343a40;
+        }
+
+        .no-results {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form input[type="text"] {
+                min-width: 100%;
+            }
+
+            .search-form button {
+                width: 100%;
+            }
+
+            .map {
+                height: 350px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<div class="header">
+
+    <h1>🏥 AI Healthcare</h1>
+
+    <h2>📍 Hospital Locator</h2>
+
+    <p>
+        Find nearby hospitals using OpenStreetMap.
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- ==========================================
+         SEARCH SECTION
+    =========================================== -->
+
+    <div class="search-box">
+
+        <h2>🔎 Find Hospitals Near You</h2>
+
+        <p>
+            Enter a city or area, or use your current location.
+        </p>
+
+
+        <form
+            method="POST"
+            class="search-form"
+            id="hospitalForm"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- Location -->
+
+            <input
+                type="text"
+                name="location"
+                id="location"
+                placeholder="Example: Hyderabad"
+                value="{{ location }}"
+            >
+
+
+            <!-- Hidden latitude -->
+
+            <input
+                type="hidden"
+                name="latitude"
+                id="latitude"
+                value="{{ latitude|default:'' }}"
+            >
+
+
+            <!-- Hidden longitude -->
+
+            <input
+                type="hidden"
+                name="longitude"
+                id="longitude"
+                value="{{ longitude|default:'' }}"
+            >
+
+
+            <!-- Search button -->
+
+            <button type="submit">
+
+                🔎 Find Hospitals
+
+            </button>
+
+
+            <!-- Current location button -->
+
+            <button
+                type="button"
+                class="location-button"
+                id="locationButton"
+                onclick="useCurrentLocation()"
+            >
+
+                📍 Use My Current Location
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+    <!-- ==========================================
+         ERROR
+    =========================================== -->
+
+    {% if error %}
+
+        <div class="error">
+
+            ⚠️ {{ error }}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ==========================================
+         MAP AND RESULTS
+    =========================================== -->
+
+    {% if latitude and longitude %}
+
+
+        <div
+            id="map"
+            class="map"
+        ></div>
+
+
+        <h2 class="results-title">
+
+            🏥 Hospitals near {{ location }}
+
+        </h2>
+
+
+        {% if hospitals %}
+
+
+            <div class="hospital-grid">
+
+
+                {% for hospital in hospitals %}
+
+
+                    <div class="hospital-card">
+
+
+                        <h3>
+
+                            🏥 {{ hospital.name }}
+
+                        </h3>
+
+
+                        <p>
+
+                            📍
+
+                            <strong>Address:</strong>
+
+                            {{ hospital.address }}
+
+                        </p>
+
+
+                        <p>
+
+                            📏
+
+                            <strong>Distance:</strong>
+
+                            <span class="distance">
+
+                                {{ hospital.distance }} km
+
+                            </span>
+
+                        </p>
+
+
+                        <p>
+
+                            📞
+
+                            <strong>Phone:</strong>
+
+                            {{ hospital.phone }}
+
+                        </p>
+
+
+                        {% if hospital.website %}
+
+                            <p>
+
+                                🌐
+
+                                <strong>Website:</strong>
+
+                                <a
+                                    href="{{ hospital.website }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+
+                                    Visit Website
+
+                                </a>
+
+                            </p>
+
+                        {% endif %}
+
+
+                        <!-- ==========================================
+                             GET DIRECTIONS
+                        =========================================== -->
+
+                        <a
+                            class="card-button"
+                            href="https://www.google.com/maps/dir/?api=1&origin={{ latitude }},{{ longitude }}&destination={{ hospital.latitude }},{{ hospital.longitude }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            🧭 Get Directions
+
+                        </a>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="no-results">
+
+                <p>
+
+                    No hospitals were found within
+                    10 km of this location.
+
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    {% endif %}
+
+
+    <!-- ==========================================
+         BACK TO DASHBOARD
+    =========================================== -->
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="back-button"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+
+</div>
+
+
+<!-- ==========================================
+     LEAFLET
+========================================== -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<!-- ==========================================
+     CURRENT LOCATION
+========================================== -->
+
+<script>
+
+function useCurrentLocation() {
+
+    const button =
+        document.getElementById("locationButton");
+
+
+    // Check browser support
+
+    if (!navigator.geolocation) {
+
+        alert(
+            "Your browser does not support location services."
+        );
+
+        return;
+    }
+
+
+    // Disable button
+
+    button.disabled = true;
+
+    button.innerText =
+        "📍 Getting location...";
+
+
+    // Get current location
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+
+            // Get latitude
+
+            const latitude =
+                position.coords.latitude;
+
+
+            // Get longitude
+
+            const longitude =
+                position.coords.longitude;
+
+
+            // Put latitude in hidden field
+
+            document.getElementById(
+                "latitude"
+            ).value = latitude;
+
+
+            // Put longitude in hidden field
+
+            document.getElementById(
+                "longitude"
+            ).value = longitude;
+
+
+            // Change location text
+
+            document.getElementById(
+                "location"
+            ).value =
+                "My Current Location";
+
+
+            // Submit form
+
+            document.getElementById(
+                "hospitalForm"
+            ).submit();
+
+        },
+
+
+        function(error) {
+
+
+            // Enable button again
+
+            button.disabled = false;
+
+            button.innerText =
+                "📍 Use My Current Location";
+
+
+            // Permission denied
+
+            if (error.code === 1) {
+
+                alert(
+                    "Location permission was denied. " +
+                    "Please allow location access in your browser."
+                );
+
+            }
+
+
+            // Position unavailable
+
+            else if (error.code === 2) {
+
+                alert(
+                    "Your location could not be determined. " +
+                    "Please try again."
+                );
+
+            }
+
+
+            // Timeout
+
+            else if (error.code === 3) {
+
+                alert(
+                    "Location request timed out. " +
+                    "Please try again."
+                );
+
+            }
+
+
+            // Other error
+
+            else {
+
+                alert(
+                    "Unable to get your current location. " +
+                    "Please try again."
+                );
+
+            }
+
+        },
+
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+
+    );
+
+}
+
+</script>
+
+
+<!-- ==========================================
+     MAP
+========================================== -->
+
+{% if latitude and longitude %}
+
+<script>
+
+    const userLatitude =
+        {{ latitude }};
+
+    const userLongitude =
+        {{ longitude }};
+
+
+    // Create map
+
+    const map =
+        L.map("map").setView(
+            [
+                userLatitude,
+                userLongitude
+            ],
+            13
+        );
+
+
+    // OpenStreetMap
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+
+            attribution:
+                "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+
+    // User location marker
+
+    const userMarker =
+        L.marker(
+            [
+                userLatitude,
+                userLongitude
+            ]
+        ).addTo(map);
+
+
+    userMarker.bindPopup(
+        "<strong>📍 Your Location</strong>"
+    );
+
+
+    // Hospital markers
+
+    {% for hospital in hospitals %}
+
+        const hospitalMarker =
+            L.marker(
+                [
+                    {{ hospital.latitude }},
+                    {{ hospital.longitude }}
+                ]
+            ).addTo(map);
+
+
+        hospitalMarker.bindPopup(
+
+            `
+            <strong>
+                🏥 {{ hospital.name|escapejs }}
+            </strong>
+
+            <br>
+
+            📏 {{ hospital.distance }} km
+
+            <br>
+
+            📞 {{ hospital.phone|escapejs }}
+
+            <br><br>
+
+            <a
+                href="https://www.google.com/maps/dir/?api=1&origin={{ latitude }},{{ longitude }}&destination={{ hospital.latitude }},{{ hospital.longitude }}"
+                target="_blank"
+            >
+                🧭 Get Directions
+            </a>
+            `
+
+        );
+
+    {% endfor %}
+
+
+</script>
+
+{% endif %}
+
+
+</body>
+
+</html>

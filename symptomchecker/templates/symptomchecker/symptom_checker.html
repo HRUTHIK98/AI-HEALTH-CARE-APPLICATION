@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Symptom Checker - AI Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b7285;
+            --primary-dark: #09566b;
+            --bg: #edf7fa;
+            --card: rgba(255,255,255,0.88);
+            --text: #17212f;
+            --muted: #526071;
+            --border: rgba(15, 23, 42, 0.08);
+            --shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #edf7fa 0%, #f5f9fc 35%, #eef5ff 100%);
+            color: var(--text);
+        }
+
+        .page-shell {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            background: rgba(255,255,255,0.72);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 28px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1, h2, h3, p { margin-top: 0; }
+
+        h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            margin-bottom: 10px;
+        }
+
+        .muted {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 700;
+            color: #344054;
+        }
+
+        textarea,
+        select,
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d0d5dd;
+            border-radius: 12px;
+            background: #f9fbfc;
+            font: inherit;
+            color: var(--text);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        textarea:focus, select:focus, input:focus {
+            outline: none;
+            border-color: rgba(11, 114, 133, 0.65);
+            box-shadow: 0 0 0 4px rgba(11, 114, 133, 0.08);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(11, 114, 133, 0.22);
+        }
+
+        .error,
+        .warning,
+        .result-box,
+        .ai-response,
+        .disclaimer {
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-top: 20px;
+        }
+
+        .error {
+            background: #fff3f3;
+            border: 1px solid #f3c4c4;
+            color: #b42318;
+        }
+
+        .result-box {
+            background: rgba(11, 114, 133, 0.06);
+            border: 1px solid rgba(11, 114, 133, 0.12);
+        }
+
+        .ai-response {
+            background: #f8fafb;
+            border-left: 5px solid var(--primary);
+            line-height: 1.8;
+            color: var(--text);
+            overflow-wrap: break-word;
+        }
+
+        .disclaimer {
+            background: #fff9ea;
+            border: 1px solid #f3d38a;
+            color: #7a4a00;
+            line-height: 1.7;
+        }
+
+        .warning {
+            background: #fff3f3;
+            border: 1px solid #f3c4c4;
+            color: #842029;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 640px) {
+            .topbar { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <div class="topbar">
+            <div class="brand">🩺 AI Healthcare</div>
+            <a href="{% url 'dashboard' %}" class="nav-btn">Back to Dashboard</a>
+        </div>
+
+        <div class="card">
+            <div class="eyebrow">Health Check</div>
+            <h1>AI Symptom Checker</h1>
+            <p class="muted">Describe your symptoms to get general health guidance and safety prompts.</p>
+
+            {% if error %}
+                <div class="error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="symptoms">Symptoms</label>
+                    <textarea id="symptoms" name="symptoms" placeholder="Example: headache, mild fever, tiredness" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Severity</label>
+                    <select id="severity" name="severity">
+                        <option value="mild">Mild</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="severe">Severe</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-button">Check Symptoms</button>
+            </form>
+
+            {% if result %}
+                <div class="result-box">
+                    <strong>Summary:</strong> {{ result }}
+                </div>
+            {% endif %}
+
+            {% if ai_response %}
+                <div class="ai-response">
+                    {{ ai_response|linebreaksbr }}
+                </div>
+            {% endif %}
+
+            <div class="disclaimer">
+                This tool provides general informational guidance only and does not diagnose disease or replace a clinician.
+            </div>
+
+            {% if warning %}
+                <div class="warning">⚠️ {{ warning }}</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+
+
+                <div class="form-group">
+
+                    <label for="severity">
+                        Severity
+                    </label>
+
+                    <select
+                        id="severity"
+                        name="severity"
+                        required
+                    >
+
+                        <option value="">
+                            Select severity
+                        </option>
+
+                        <option value="mild">
+                            Mild
+                        </option>
+
+                        <option value="moderate">
+                            Moderate
+                        </option>
+
+                        <option value="severe">
+                            Severe
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DURATION -->
+
+                <div class="form-group">
+
+                    <label for="duration">
+                        How long have you had these
+                        symptoms?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="duration"
+                        name="duration"
+                        placeholder="Example: 2 days"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+
+                    🤖 Analyze Symptoms
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- ======================================
+             USER INPUT SUMMARY
+        ======================================= -->
+
+        {% if result %}
+
+            <div class="card">
+
+                <h2>
+                    📋 Your Symptom Information
+                </h2>
+
+
+                <div class="result-box">
+
+                    <p>
+
+                        <strong>
+                            Symptoms:
+                        </strong>
+
+                        {{ result.symptoms }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Severity:
+                        </strong>
+
+                        {{ result.severity }}
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Duration:
+                        </strong>
+
+                        {{ result.duration }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ======================================
+             AI RESPONSE
+        ======================================= -->
+
+        {% if ai_response %}
+
+            <div class="card">
+
+                <div class="ai-title">
+
+                    <h2>
+                        🤖 AI Health Information
+                    </h2>
+
+                    <span class="ai-badge">
+                        Gemini AI
+                    </span>
+
+                </div>
+
+
+                <div class="ai-response">
+
+                    {{ ai_response|linebreaks }}
+
+                </div>
+
+
+                <!-- WARNING -->
+
+                <div class="warning">
+
+                    ⚠️ <strong>Seek urgent medical
+                    attention</strong> if you have
+                    severe or rapidly worsening
+                    symptoms, difficulty breathing,
+                    chest pain, loss of consciousness,
+                    severe bleeding, or another
+                    emergency situation.
+
+                </div>
+
+
+                <!-- DISCLAIMER -->
+
+                <div class="disclaimer">
+
+                    <strong>
+                        Important:
+                    </strong>
+
+                    This symptom checker provides
+                    general health information only.
+                    It does not provide a medical
+                    diagnosis and is not a substitute
+                    for professional medical advice.
+
+                    If your symptoms are severe,
+                    persistent, worsening, or
+                    concerning, please consult a
+                    qualified healthcare professional.
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+</body>
+
+</html>

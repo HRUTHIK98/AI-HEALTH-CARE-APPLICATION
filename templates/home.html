@@ -1,0 +1,298 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="landing-page">
+
+    <div class="page-glow page-glow-one"></div>
+    <div class="page-glow page-glow-two"></div>
+
+    <header class="landing-header">
+        <div class="brand-wrap">
+            <div class="brand-mark">🏥</div>
+            <span>AI Healthcare</span>
+        </div>
+
+        <nav class="landing-nav">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="landing-actions">
+            <a href="{% url 'login' %}" class="btn btn-light">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-primary">Register</a>
+        </div>
+    </header>
+
+    <main class="landing-main">
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="badge-pill">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    Intelligent Health Companion
+                </div>
+
+                <h1>AI Healthcare</h1>
+
+                <h2>Welcome to AI Healthcare</h2>
+
+                <p>
+                    Your intelligent healthcare companion for smarter wellness,
+                    better-informed decisions, and more confident everyday care.
+                </p>
+
+                <div class="cta-group">
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}" class="btn btn-outline btn-lg">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Register
+                    </a>
+                </div>
+
+                <ul class="hero-points">
+                    <li><i class="fa-solid fa-circle-check"></i> Smart health insights</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Personalized healthcare tools</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Modern self-care support</li>
+                </ul>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-card main-card">
+                    <div class="icon-box purple"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div>
+                        <span class="label">Wellness Score</span>
+                        <strong>92%</strong>
+                    </div>
+                </div>
+
+                <div class="visual-card mini-card top-card">
+                    <div class="icon-box teal"><i class="fa-solid fa-file-medical"></i></div>
+                    <div>
+                        <span class="label">Reports</span>
+                        <strong>Ready</strong>
+                    </div>
+                </div>
+
+                <div class="visual-card mini-card bottom-card">
+                    <div class="icon-box gold"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <span class="label">AI Assistant</span>
+                        <strong>Live</strong>
+                    </div>
+                </div>
+
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+            </div>
+        </section>
+
+        <section class="feature-strip" id="features">
+            <div class="feature-item">
+                <i class="fa-solid fa-file-waveform"></i>
+                <span>Medical Reports</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-pills"></i>
+                <span>Prescription Review</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-weight-scale"></i>
+                <span>BMI Tracker</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Smart Reminders</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Assistant</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-hospital"></i>
+                <span>Hospital Locator</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-stethoscope"></i>
+                <span>Symptom Checker</span>
+            </div>
+            <div class="feature-item">
+                <i class="fa-solid fa-utensils"></i>
+                <span>Meal Planner</span>
+            </div>
+        </section>
+
+        <section class="tool-showcase">
+            <div class="tool-card">
+                <div class="tool-icon purple"><i class="fa-solid fa-robot"></i></div>
+                <h3>AI Health Assistant</h3>
+                <p>Ask general health questions and get supportive, easy-to-understand guidance.</p>
+                <a href="{% url 'assistant_chat' %}">Explore</a>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon teal"><i class="fa-solid fa-file-medical"></i></div>
+                <h3>Medical Reports</h3>
+                <p>Upload or review reports and understand your health information more clearly.</p>
+                <a href="{% url 'medical_report' %}">Explore</a>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon orange"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                <h3>Prescription Insights</h3>
+                <p>Review prescriptions and get a cleaner understanding of what you are taking.</p>
+                <a href="{% url 'prescription_chat' %}">Explore</a>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon blue"><i class="fa-solid fa-weight-scale"></i></div>
+                <h3>BMI Calculator</h3>
+                <p>Track body metrics and get a quick overview of your health status.</p>
+                <a href="{% url 'bmi' %}">Explore</a>
+            </div>
+        </section>
+
+        <section class="trust-section" id="about">
+            <div class="section-header">
+                <span class="mini-label">Why people choose us</span>
+                <h3>Healthcare support that fits your everyday life</h3>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <strong>8+</strong>
+                    <span>Health tools</span>
+                </div>
+                <div class="stat-box">
+                    <strong>24/7</strong>
+                    <span>Support access</span>
+                </div>
+                <div class="stat-box">
+                    <strong>92%</strong>
+                    <span>Wellness focus</span>
+                </div>
+                <div class="stat-box">
+                    <strong>100%</strong>
+                    <span>Personal care mindset</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="steps-section">
+            <div class="section-header">
+                <span class="mini-label">How it works</span>
+                <h3>Simple steps to smarter healthcare</h3>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Sign in</h4>
+                    <p>Create your account and log in securely to access your health dashboard.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Explore tools</h4>
+                    <p>Use AI help, reports, reminders, and wellness tracking in one place.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Stay informed</h4>
+                    <p>Build healthier routines with useful insights and better daily awareness.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonial-section" id="contact">
+            <div class="section-header">
+                <span class="mini-label">Testimonials</span>
+                <h3>People feel more confident with better health support</h3>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>“The AI assistant helps me understand health information quickly and clearly. It feels supportive, not overwhelming.”</p>
+                    <div class="testimonial-user">
+                        <span class="avatar">A</span>
+                        <div>
+                            <strong>Aisha</strong>
+                            <small>Wellness user</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p>“I love the prescription and report tools. They make my health information much easier to follow.”</p>
+                    <div class="testimonial-user">
+                        <span class="avatar">R</span>
+                        <div>
+                            <strong>Rahul</strong>
+                            <small>Patient</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p>“This feels more like a modern health platform than a basic app. It truly helps me stay on track.”</p>
+                    <div class="testimonial-user">
+                        <span class="avatar">S</span>
+                        <div>
+                            <strong>Sana</strong>
+                            <small>Daily user</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta">
+            <div class="final-cta-box">
+                <div>
+                    <span class="mini-label">Ready to begin?</span>
+                    <h3>Start your smarter healthcare journey today.</h3>
+                </div>
+                <div class="cta-group">
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login</a>
+                    <a href="{% url 'register' %}" class="btn btn-outline btn-lg">Register</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="landing-footer-inner">
+            <div>
+                <div class="brand-wrap">
+                    <div class="brand-mark">🏥</div>
+                    <span>AI Healthcare</span>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p>© 2026 AI Healthcare</p>
+        </div>
+    </footer>
+
+</body>
+</html>

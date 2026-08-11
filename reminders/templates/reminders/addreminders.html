@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Medicine Reminder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #2196f3;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1976d2;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #d00;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Medicine Reminder</h1>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label for="medicine_name">
+            Medicine Name
+        </label>
+
+        <input
+            type="text"
+            id="medicine_name"
+            name="medicine_name"
+            placeholder="Enter medicine name"
+            required
+        >
+
+        <label for="dosage">
+            Dosage
+        </label>
+
+        <input
+            type="text"
+            id="dosage"
+            name="dosage"
+            placeholder="Example: 500 mg"
+        >
+
+        <label for="reminder_time">
+            Reminder Time
+        </label>
+
+        <input
+            type="time"
+            id="reminder_time"
+            name="reminder_time"
+            required
+        >
+
+        <label for="start_date">
+            Start Date
+        </label>
+
+        <input
+            type="date"
+            id="start_date"
+            name="start_date"
+            required
+        >
+
+        <label for="end_date">
+            End Date
+        </label>
+
+        <input
+            type="date"
+            id="end_date"
+            name="end_date"
+            required
+        >
+
+        <label for="notes">
+            Notes
+        </label>
+
+        <textarea
+            id="notes"
+            name="notes"
+            placeholder="Optional notes"
+        ></textarea>
+
+        <button type="submit">
+            Add Reminder
+        </button>
+
+    </form>
+
+    <a class="back" href="{% url 'reminder_list' %}">
+        ← Back to Reminders
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,498 @@
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Prescription AI Result</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f8fb;
+        color: #222;
+    }
+
+    .header {
+        background: #0b7285;
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .container {
+        width: 95%;
+        max-width: 950px;
+        margin: 30px auto;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 12px 18px;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .upload-button {
+        background: #0b7285;
+    }
+
+    .dashboard-button {
+        background: #495057;
+    }
+
+    .card {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow:
+            0 4px 15px
+            rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+    }
+
+    .card h2 {
+        color: #0b7285;
+    }
+
+    .file-name {
+        background: #e7f5f7;
+        padding: 15px;
+        border-radius: 8px;
+        word-break: break-word;
+        margin-bottom: 20px;
+    }
+
+    .success {
+        background: #d3f9d8;
+        color: #2b8a3e;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .error {
+        background: #ffe3e3;
+        color: #c92a2a;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .analysis {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 5px solid #0b7285;
+        line-height: 1.8;
+        font-size: 16px;
+        overflow-wrap: break-word;
+    }
+
+    /* =========================================
+       AI CHAT
+    ========================================= */
+
+    .chat-box {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 12px;
+        border-left: 5px solid #0b7285;
+        margin-top: 25px;
+    }
+
+    .chat-box h2 {
+        margin-top: 0;
+        color: #0b7285;
+    }
+
+    .chat-box p {
+        line-height: 1.6;
+    }
+
+    .question-input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        resize: vertical;
+        min-height: 100px;
+        font-family: Arial, sans-serif;
+    }
+
+    .ask-button {
+        margin-top: 12px;
+        padding: 13px 22px;
+        border: none;
+        border-radius: 8px;
+        background: #0b7285;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .ask-button:hover {
+        background: #095c6b;
+    }
+
+    .question-answer {
+        margin-top: 25px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        border-left: 5px solid #1971c2;
+        line-height: 1.7;
+    }
+
+    .question-answer h3 {
+        margin-top: 0;
+        color: #1971c2;
+    }
+
+    .example-questions {
+        margin-top: 15px;
+        padding: 15px;
+        background: #e7f5f7;
+        border-radius: 8px;
+        line-height: 1.8;
+    }
+
+    .disclaimer {
+        margin-top: 25px;
+        padding: 18px;
+        background: #fff3cd;
+        color: #664d03;
+        border-radius: 8px;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+</style>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<div class="header">
+
+    <h1>
+        💊 AI Healthcare
+    </h1>
+
+    <p>
+        Prescription AI Assistant
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- =========================================
+         BUTTONS
+    ========================================= -->
+
+    <div class="buttons">
+
+        <a
+            href="{% url 'prescription_chat' %}"
+            class="button upload-button"
+        >
+            📄 Upload Another Prescription
+        </a>
+
+
+        <a
+            href="{% url 'dashboard' %}"
+            class="button dashboard-button"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         PRESCRIPTION CARD
+    ========================================= -->
+
+    <div class="card">
+
+        <h2>
+            📑 Uploaded Prescription
+        </h2>
+
+
+        <div class="success">
+
+            ✅ Prescription uploaded successfully.
+
+        </div>
+
+
+        <div class="file-name">
+
+            <strong>
+                File:
+            </strong>
+
+            {{ prescription.prescription_file.name }}
+
+        </div>
+
+
+        {% if error %}
+
+            <div class="error">
+
+                ⚠️ {{ error }}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if prescription.analysis %}
+
+
+            {% if prescription.analysis == "INVALID_PRESCRIPTION" %}
+
+                <!-- =================================
+                     INVALID PRESCRIPTION
+                ================================== -->
+
+                <div class="error">
+
+                    ❌
+
+                    <br><br>
+
+                    <strong>
+                        Invalid Prescription
+                    </strong>
+
+                    <br><br>
+
+                    Please upload a valid prescription
+                    or healthcare-related document.
+
+                </div>
+
+
+            {% else %}
+
+                <!-- =================================
+                     AI ANALYSIS
+                ================================== -->
+
+                <h2>
+                    🤖 AI Prescription Analysis
+                </h2>
+
+
+                <div class="analysis">
+
+                    {{ prescription.analysis|linebreaks }}
+
+                </div>
+
+
+                <!-- =================================
+                     ASK AI CHAT
+                ================================== -->
+
+                <div class="chat-box">
+
+                    <h2>
+                        💬 Ask AI About Your Prescription
+                    </h2>
+
+
+                    <p>
+                        You can ask questions about the
+                        medicines, food, precautions,
+                        dosage information, or other
+                        information mentioned in your
+                        prescription.
+                    </p>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'prescription_question' prescription.id %}"
+                    >
+
+                        {% csrf_token %}
+
+
+                        <textarea
+                            name="question"
+                            class="question-input"
+                            placeholder="Type your question here..."
+                            required
+                        ></textarea>
+
+
+                        <button
+                            type="submit"
+                            class="ask-button"
+                        >
+                            🤖 Ask AI
+                        </button>
+
+                    </form>
+
+
+                    <div class="example-questions">
+
+                        <strong>
+                            Example questions:
+                        </strong>
+
+                        <br>
+
+                        • What food should I eat?
+
+                        <br>
+
+                        • What foods should I avoid?
+
+                        <br>
+
+                        • Explain this prescription
+                        in simple words.
+
+                        <br>
+
+                        • What is this medicine generally
+                        used for?
+
+                        <br>
+
+                        • What precautions should I discuss
+                        with my doctor?
+
+                    </div>
+
+
+                    <!-- =============================
+                         AI ANSWER
+                    ============================== -->
+
+                    {% if question %}
+
+                        <div class="question-answer">
+
+                            <h3>
+                                🧑 Your Question
+                            </h3>
+
+                            <p>
+                                {{ question }}
+                            </p>
+
+
+                            {% if ai_answer %}
+
+                                <h3>
+                                    🤖 AI Answer
+                                </h3>
+
+                                {{ ai_answer|linebreaks }}
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- =================================
+                     DISCLAIMER
+                ================================== -->
+
+                <div class="disclaimer">
+
+                    ⚠️ <strong>Important:</strong>
+
+                    <br><br>
+
+                    This AI assistant can explain
+                    information in your prescription
+                    and provide general health
+                    information.
+
+                    <br><br>
+
+                    It cannot diagnose diseases or
+                    prescribe medicines.
+
+                    <br><br>
+
+                    Do not start, stop, increase, or
+                    decrease medication based only on
+                    an AI response.
+
+                    <br><br>
+
+                    For questions about your specific
+                    treatment, dosage, or recovery,
+                    consult your doctor or pharmacist.
+
+                </div>
+
+
+            {% endif %}
+
+
+        {% else %}
+
+            <!-- =================================
+                 ANALYSIS NOT AVAILABLE
+            ================================== -->
+
+            <div class="error">
+
+                ⚠️
+
+                The prescription was uploaded, but
+                the AI analysis is not available.
+
+                <br><br>
+
+                Please check your Gemini API
+                configuration and try again.
+
+            </div>
+
+        {% endif %}
+
+
+    </div>
+
+</div>

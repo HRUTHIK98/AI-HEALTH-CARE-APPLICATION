@@ -1,0 +1,412 @@
+
+ {% extends "base.html" %}
+
+{% block title %}
+Medical Reports | AI Healthcare
+{% endblock %}
+
+{% block content %}
+
+<div class="medical-page">
+
+    <div class="medical-header">
+
+        <span class="medical-eyebrow">
+            MEDICAL INSIGHTS
+        </span>
+
+        <h1>
+            <i class="fa-solid fa-file-medical"></i>
+            Medical Report Upload
+        </h1>
+
+        <p>
+            Upload a medical report for AI-assisted
+            summary and general health information.
+        </p>
+
+    </div>
+
+
+    {% if error %}
+
+        <div class="medical-error">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <span>
+                {{ error }}
+            </span>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="medical-upload-card">
+
+        <div class="upload-icon">
+
+            <i class="fa-solid fa-file-medical"></i>
+
+        </div>
+
+
+        <h2>
+            Upload your medical report
+        </h2>
+
+        <p class="upload-description">
+            Select a medical report and let AI help
+            explain the information in simple language.
+        </p>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <label
+                for="report_file"
+                class="upload-area"
+            >
+
+                <div class="upload-area-icon">
+
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                </div>
+
+                <strong>
+                    Select a report file
+                </strong>
+
+                <span>
+                    PDF, JPG or PNG · Maximum 10 MB
+                </span>
+
+                <input
+                    type="file"
+                    id="report_file"
+                    name="report_file"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                >
+
+            </label>
+
+
+            <button
+                type="submit"
+                class="medical-submit-button"
+            >
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Analyze Medical Report
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="medical-information">
+
+        <div class="information-icon">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                What the AI can help with
+            </h3>
+
+            <ul>
+
+                <li>
+                    Simple report summary
+                </li>
+
+                <li>
+                    Important findings
+                </li>
+
+                <li>
+                    Explanation of medical terms
+                </li>
+
+                <li>
+                    Medicines mentioned in the report
+                </li>
+
+                <li>
+                    General information about findings
+                </li>
+
+                <li>
+                    Questions you may discuss with your doctor
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="medical-disclaimer">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <div>
+
+            <strong>
+                Important Medical Notice
+            </strong>
+
+            <p>
+                AI-generated information is for general
+                educational purposes only. It does not
+                replace diagnosis, treatment, or advice
+                from a qualified healthcare professional.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+.medical-page {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.medical-header {
+    margin-bottom: 30px;
+}
+
+.medical-eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+}
+
+.medical-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.medical-header h1 i {
+    color: var(--primary);
+}
+
+.medical-header p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.medical-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    background: #fff1f1;
+    border: 1px solid #ffc9c9;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.medical-upload-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.upload-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+    background: var(--primary-light);
+
+    color: var(--primary);
+    font-size: 30px;
+}
+
+.medical-upload-card h2 {
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.upload-description {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+}
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 230px;
+    padding: 30px;
+
+    border: 2px dashed #7ac4d0;
+    border-radius: 18px;
+
+    background: #f7fdfe;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.upload-area-icon {
+    font-size: 42px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.upload-area strong {
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.upload-area span {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.upload-area input[type="file"] {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.medical-submit-button {
+    margin-top: 22px;
+    width: 100%;
+    max-width: 500px;
+    min-height: 50px;
+}
+
+.medical-information {
+    display: flex;
+    gap: 18px;
+
+    margin-top: 25px;
+    padding: 24px;
+
+    background: #f7fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+}
+
+.information-icon {
+    color: #2563eb;
+    font-size: 24px;
+}
+
+.medical-information h3 {
+    margin-bottom: 10px;
+}
+
+.medical-information ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+.medical-information li {
+    margin-bottom: 6px;
+}
+
+.medical-disclaimer {
+    display: flex;
+    gap: 16px;
+
+    margin-top: 22px;
+    padding: 22px;
+
+    background: #fff9e8;
+    border: 1px solid #f3d38a;
+    border-radius: 18px;
+
+    color: #7a4a00;
+}
+
+.medical-disclaimer > i {
+    font-size: 23px;
+}
+
+.medical-disclaimer strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.medical-disclaimer p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+
+    .medical-upload-card {
+        padding: 25px 18px;
+    }
+
+    .medical-header h1 {
+        font-size: 30px;
+    }
+
+    .medical-information,
+    .medical-disclaimer {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+{% endblock %}

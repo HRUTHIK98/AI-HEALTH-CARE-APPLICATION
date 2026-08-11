@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Prescription AI Chat - AI Healthcare</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f8fb;
+
+            color: #222;
+        }
+
+
+        .header {
+
+            background: #0b7285;
+
+            color: white;
+
+            padding: 25px;
+
+            text-align: center;
+        }
+
+
+        .header h1 {
+
+            margin: 0 0 8px 0;
+        }
+
+
+        .container {
+
+            width: 95%;
+
+            max-width: 850px;
+
+            margin: 30px auto;
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+
+        .card h2 {
+
+            color: #0b7285;
+
+            margin-top: 0;
+        }
+
+
+        .description {
+
+            line-height: 1.7;
+
+            color: #555;
+
+            margin-bottom: 25px;
+        }
+
+
+        .error {
+
+            background: #ffe3e3;
+
+            color: #c92a2a;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+
+            font-weight: bold;
+        }
+
+
+        .upload-area {
+
+            border: 2px dashed #0b7285;
+
+            background: #f8fdfe;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .upload-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .file-input {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 15px;
+
+            border:
+                1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            background: white;
+        }
+
+
+        .submit-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 10px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #0b7285;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .submit-button:hover {
+
+            background: #095c6b;
+        }
+
+
+        .supported {
+
+            margin-top: 15px;
+
+            color: #666;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        .features {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(220px, 1fr)
+                );
+
+            gap: 15px;
+
+            margin-top: 25px;
+        }
+
+
+        .feature {
+
+            background: #e7f5f7;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            line-height: 1.6;
+        }
+
+
+        .feature strong {
+
+            display: block;
+
+            color: #0b7285;
+
+            margin-bottom: 5px;
+        }
+
+
+        .disclaimer {
+
+            margin-top: 25px;
+
+            padding: 18px;
+
+            background: #fff3cd;
+
+            color: #664d03;
+
+            border-radius: 8px;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+
+        .back-button {
+
+            display: inline-block;
+
+            padding: 12px 18px;
+
+            background: #495057;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .back-button:hover {
+
+            background: #343a40;
+        }
+
+
+        @media (max-width: 600px) {
+
+            .container {
+
+                width: 92%;
+            }
+
+            .card {
+
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<div class="header">
+
+    <h1>
+        💬 AI Healthcare
+    </h1>
+
+    <p>
+        Prescription AI Assistant
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- =================================================
+         BACK BUTTON
+    ================================================== -->
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="back-button"
+    >
+        ← Back to Dashboard
+    </a>
+
+
+    <!-- =================================================
+         MAIN CARD
+    ================================================== -->
+
+    <div class="card">
+
+        <h2>
+            💊 Upload Your Prescription
+        </h2>
+
+
+        <p class="description">
+
+            Upload a prescription or healthcare-related
+            document and let the AI explain the information
+            in simple language.
+
+            <br><br>
+
+            You can learn about medicines mentioned in the
+            prescription, general food and hydration
+            suggestions, and useful questions to discuss
+            with your doctor or pharmacist.
+
+        </p>
+
+
+        <!-- =================================================
+             ERROR MESSAGE
+        ================================================== -->
+
+        {% if error %}
+
+            <div class="error">
+
+                ⚠️ {{ error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =================================================
+             UPLOAD FORM
+        ================================================== -->
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            {% csrf_token %}
+
+
+            <div class="upload-area">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+
+                <h3>
+                    Select Prescription
+                </h3>
+
+
+                <p>
+                    Choose a PDF, JPG, or PNG prescription
+                    from your computer.
+                </p>
+
+
+                <input
+                    type="file"
+                    name="prescription_file"
+                    class="file-input"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                >
+
+
+                <p class="supported">
+
+                    Maximum file size:
+                    <strong>10 MB</strong>
+
+                    <br>
+
+                    Supported formats:
+                    <strong>PDF, JPG, PNG</strong>
+
+                </p>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-button"
+            >
+
+                🤖 Analyze Prescription with AI
+
+            </button>
+
+
+        </form>
+
+
+        <!-- =================================================
+             FEATURES
+        ================================================== -->
+
+        <div class="features">
+
+
+            <div class="feature">
+
+                <strong>
+                    💊 Medicine Explanation
+                </strong>
+
+                Understand medicines that are
+                actually mentioned in your
+                prescription.
+
+            </div>
+
+
+            <div class="feature">
+
+                <strong>
+                    🥗 Food Guidance
+                </strong>
+
+                Get general food and hydration
+                suggestions related to your
+                situation.
+
+            </div>
+
+
+            <div class="feature">
+
+                <strong>
+                    ❓ Questions for Doctor
+                </strong>
+
+                Get useful questions to discuss
+                with your doctor or pharmacist.
+
+            </div>
+
+
+            <div class="feature">
+
+                <strong>
+                    🤖 Simple Explanation
+                </strong>
+
+                Medical information is explained
+                in easier language.
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             DISCLAIMER
+        ================================================== -->
+
+        <div class="disclaimer">
+
+            ⚠️ <strong>Important:</strong>
+
+            <br><br>
+
+            This AI assistant provides general
+            health information and helps explain
+            the uploaded prescription.
+
+            <br><br>
+
+            It does not replace a doctor or
+            pharmacist.
+
+            <br><br>
+
+            Do not start, stop, increase, or
+            decrease any medicine based only
+            on the AI response.
+
+            Follow the instructions provided by
+            your prescribing healthcare professional.
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>
